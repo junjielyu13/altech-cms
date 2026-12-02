@@ -3,6 +3,9 @@ import config from '@payload-config'
 import * as fallback from '@/content/home'
 import * as siteFallback from '@/content/site'
 import { solutionDetails, type SolutionDetail } from '@/content/solutions'
+import { newsArticles, getNewsArticle, type NewsArticle } from '@/content/news'
+import { newsSlugAliases } from '@/lib/redirects.mjs'
+import { formatNewsDate } from '@/lib/format'
 import type {
   ClientLogo,
   NewsCardContent,
@@ -40,17 +43,7 @@ function mediaUrl(media: unknown): string | undefined {
   return undefined
 }
 
-function formatDate(value: string | null | undefined, locale: Locale): string | undefined {
-  if (!value) return undefined
-  try {
-    const d = new Date(value)
-    return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' })
-      .format(d)
-      .toUpperCase()
-  } catch {
-    return undefined
-  }
-}
+const formatDate = formatNewsDate
 
 export interface HomeContent {
   hero: { titleLines: string[]; subtitle: string; stats: StatContent[] }
@@ -177,25 +170,97 @@ export async function getSolutionDetail(
   }
 }
 
-export async function getNews(locale: Locale): Promise<NewsCardContent[]> {
+/** A news item as listed on the home page and /noticias. */
+export interface NewsListItem extends NewsCardContent {
+  slug: string
+  isoDate: string
+  excerpt?: string
+}
+
+const ALIASED = new Set(Object.keys(newsSlugAliases as Record<string, string>))
+
+function staticNewsItem(a: NewsArticle, locale: Locale): NewsListItem {
+  return {
+    slug: a.slug,
+    title: a.title,
+    isoDate: a.date,
+    date: formatDate(a.date, locale) || '',
+    image: a.image,
+    href: `/noticias/${a.slug}`,
+    excerpt: a.excerpt,
+  }
+}
+
+/**
+ * All news, newest first: the articles migrated from the old site
+ * (`content/news.ts`) merged with any CMS `news` docs. Seed placeholder docs
+ * that duplicate a migrated article (see `newsSlugAliases`) are skipped.
+ */
+export async function getNewsList(locale: Locale): Promise<NewsListItem[]> {
+  const items = newsArticles.map((a) => staticNewsItem(a, locale))
+  const known = new Set(items.map((i) => i.slug))
   try {
     const p = await payload()
-    const res = await p.find({
-      collection: 'news',
-      locale,
-      fallbackLocale: 'es',
-      limit: 4,
-      sort: '-date',
-    })
-    if (!res.docs.length) return fallback.news
-    return res.docs.map((n: any) => ({
+    const res = await p.find({ collection: 'news', locale, fallbackLocale: 'es', limit: 100, sort: '-date', depth: 1 })
+    for (const n of res.docs as any[]) {
+      if (!n?.slug || ALIASED.has(n.slug) || known.has(n.slug)) continue
+      known.add(n.slug)
+      items.push({
+        slug: n.slug,
+        title: n.title,
+        isoDate: n.date || '',
+        date: formatDate(n.date, locale) || '',
+        image: mediaUrl(n.coverImage) || '/figma/news-thumb.png',
+        href: `/noticias/${n.slug}`,
+        excerpt: n.excerpt || undefined,
+      })
+    }
+  } catch {
+    // CMS unavailable: migrated articles only.
+  }
+  return items.sort((a, b) => (a.isoDate < b.isoDate ? 1 : a.isoDate > b.isoDate ? -1 : 0))
+}
+
+export async function getNews(locale: Locale): Promise<NewsCardContent[]> {
+  const list = await getNewsList(locale)
+  return list.length ? list.slice(0, 4) : fallback.news
+}
+
+export interface NewsDetail {
+  slug: string
+  title: string
+  date: string
+  isoDate: string
+  image: string
+  /** Migrated article body (static). */
+  blocks?: NewsArticle['blocks']
+  /** CMS article body (Payload lexical rich text). */
+  richText?: unknown
+  excerpt?: string
+}
+
+/** One article by slug: migrated static article first, then the CMS. */
+export async function getNewsDetail(slug: string, locale: Locale): Promise<NewsDetail | null> {
+  const a = getNewsArticle(slug)
+  if (a) {
+    return { slug, title: a.title, date: formatDate(a.date, locale) || '', isoDate: a.date, image: a.image, blocks: a.blocks, excerpt: a.excerpt }
+  }
+  try {
+    const p = await payload()
+    const res = await p.find({ collection: 'news', locale, fallbackLocale: 'es', where: { slug: { equals: slug } }, limit: 1, depth: 1 })
+    const n = res.docs[0] as any
+    if (!n) return null
+    return {
+      slug,
       title: n.title,
       date: formatDate(n.date, locale) || '',
+      isoDate: n.date || '',
       image: mediaUrl(n.coverImage) || '/figma/news-thumb.png',
-      href: `/noticias/${n.slug}`,
-    }))
+      richText: n.body || undefined,
+      excerpt: n.excerpt || undefined,
+    }
   } catch {
-    return fallback.news
+    return null
   }
 }
 
@@ -238,5 +303,22 @@ export async function getSiteSettings(locale: Locale): Promise<SiteSettingsConte
     }
   } catch {
     return { contact: siteFallback.contact, social: siteFallback.social }
+  }
+}
+
+export interface JobListing {
+  title: string
+  location?: string
+  applyEmail?: string
+}
+
+/** Active job openings from the CMS (empty when none or CMS unavailable). */
+export async function getJobs(locale: Locale): Promise<JobListing[]> {
+  try {
+    const p = await payload()
+    const res = await p.find({ collection: 'jobs', locale, fallbackLocale: 'es', where: { active: { equals: true } }, limit: 50 })
+    return (res.docs as any[]).map((j) => ({ title: j.title, location: j.location || undefined, applyEmail: j.applyEmail || undefined }))
+  } catch {
+    return []
   }
 }

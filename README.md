@@ -42,7 +42,7 @@ npm run seed              # push schema + create admin & sample data (first run)
 npm run dev               # http://localhost:3000  (admin at /admin)
 ```
 
-Default seeded admin: `admin@altech.es` / `Altech2026!`
+First admin user: set `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` in `.env` before `npm run seed` (no default credentials; change the password after the first login).
 
 ### Database options for local dev
 

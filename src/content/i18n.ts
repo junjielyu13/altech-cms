@@ -74,6 +74,21 @@ export interface Dictionary {
     ventajas: string
     newsTitle: string
     newsCta: string
+    leerMas: string
+    volverNoticias: string
+    soloEspanol: string
+    ultimaActualizacion: string
+  }
+  pages: {
+    soluciones: { title: string; subtitle: string }
+    sobreNosotros: { title: string; subtitle: string }
+    equipo: string
+    historia: string
+    calidad: string
+    clientes: { title: string; subtitle: string }
+    noticias: { title: string; subtitle: string }
+    trabaja: string
+    contacto: { title: string; subtitle: string }
   }
   footer: {
     direccion: string
@@ -119,6 +134,21 @@ const es: Dictionary = {
     ventajas: 'Ventajas',
     newsTitle: 'Noticias',
     newsCta: 'Ver más noticias',
+    leerMas: 'Leer más',
+    volverNoticias: 'Volver a noticias',
+    soloEspanol: '',
+    ultimaActualizacion: 'Última actualización',
+  },
+  pages: {
+    soluciones: { title: 'Nuestras soluciones', subtitle: 'Soluciones tecnológicas inteligentes para la gestión de movilidad, seguridad y servicios críticos.' },
+    sobreNosotros: { title: 'Sobre nosotros', subtitle: 'Ingeniería tecnológica de alta especialización en el desarrollo e integración de soluciones TIC.' },
+    equipo: 'El equipo',
+    historia: 'Historia',
+    calidad: 'Política de calidad',
+    clientes: { title: 'Clientes', subtitle: 'Organizaciones del ámbito público y privado que confían en Altech.' },
+    noticias: { title: 'Noticias', subtitle: 'Actualidad, proyectos y novedades de Altech.' },
+    trabaja: 'Trabaja con nosotros',
+    contacto: { title: 'Contacto', subtitle: '¿Quieres conocer más a fondo lo que hacemos? Dinos algo y nos pondremos en contacto contigo.' },
   },
   footer: {
     direccion: 'Dirección',
@@ -189,6 +219,21 @@ const en: Dictionary = {
     ventajas: 'Advantages',
     newsTitle: 'News',
     newsCta: 'More news',
+    leerMas: 'Read more',
+    volverNoticias: 'Back to news',
+    soloEspanol: 'This content is currently only available in Spanish.',
+    ultimaActualizacion: 'Last updated',
+  },
+  pages: {
+    soluciones: { title: 'Our solutions', subtitle: 'Smart technology solutions for mobility, security and critical-services management.' },
+    sobreNosotros: { title: 'About us', subtitle: 'Highly specialised technology engineering in the development and integration of ICT solutions.' },
+    equipo: 'The team',
+    historia: 'History',
+    calidad: 'Quality policy',
+    clientes: { title: 'Clients', subtitle: 'Public and private organisations that trust Altech.' },
+    noticias: { title: 'News', subtitle: 'News, projects and updates from Altech.' },
+    trabaja: 'Work with us',
+    contacto: { title: 'Contact', subtitle: 'Want to know more about what we do? Get in touch and we will get back to you.' },
   },
   footer: {
     direccion: 'Address',
@@ -259,6 +304,21 @@ const ca: Dictionary = {
     ventajas: 'Avantatges',
     newsTitle: 'Notícies',
     newsCta: 'Més notícies',
+    leerMas: 'Llegir més',
+    volverNoticias: 'Tornar a notícies',
+    soloEspanol: 'Aquest contingut només està disponible en castellà.',
+    ultimaActualizacion: 'Darrera actualització',
+  },
+  pages: {
+    soluciones: { title: 'Les nostres solucions', subtitle: 'Solucions tecnològiques intel·ligents per a la gestió de la mobilitat, la seguretat i els serveis crítics.' },
+    sobreNosotros: { title: 'Sobre nosaltres', subtitle: "Enginyeria tecnològica d'alta especialització en el desenvolupament i la integració de solucions TIC." },
+    equipo: "L'equip",
+    historia: 'Història',
+    calidad: 'Política de qualitat',
+    clientes: { title: 'Clients', subtitle: "Organitzacions de l'àmbit públic i privat que confien en Altech." },
+    noticias: { title: 'Notícies', subtitle: "Actualitat, projectes i novetats d'Altech." },
+    trabaja: 'Treballa amb nosaltres',
+    contacto: { title: 'Contacte', subtitle: 'Vols conèixer més a fons el que fem? Escriu-nos i ens posarem en contacte amb tu.' },
   },
   footer: {
     direccion: 'Adreça',

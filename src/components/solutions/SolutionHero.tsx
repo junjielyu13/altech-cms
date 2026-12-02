@@ -36,13 +36,16 @@ export function SolutionHero({ detail, locale }: { detail: SolutionDetail; local
           </p>
         </div>
 
+        {detail.pdfHref && (
         <Link
-          href={detail.pdfHref ?? '#'}
+          href={detail.pdfHref}
+          target="_blank"
           className="flex h-[55px] w-fit shrink-0 items-center justify-center gap-3 rounded-[48px] bg-white px-8 text-[15px] font-extrabold text-ink transition-colors hover:bg-white/90"
         >
           {descargarPdf}
           <Download className="h-4 w-4" />
         </Link>
+        )}
       </Container>
     </section>
   )

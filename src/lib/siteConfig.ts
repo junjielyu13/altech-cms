@@ -14,8 +14,28 @@ export const org = {
   postalCode: '08018',
   city: 'Barcelona',
   country: 'ES',
-  sameAs: ['https://altech.es', 'https://www.linkedin.com', 'https://www.youtube.com'],
+  sameAs: ['https://altech.es', 'https://www.linkedin.com/company/altech-sl/', 'https://www.youtube.com/@altech_sl'],
 }
 
 /** Public routes for the sitemap. Extend as pages are built. */
-export const sitemapRoutes = ['/', '/soluciones/transporte-y-logistica']
+export const sitemapRoutes = [
+  '/',
+  '/soluciones',
+  '/soluciones/transporte-y-logistica',
+  '/soluciones/emergencias',
+  '/soluciones/defensa-y-seguridad',
+  '/soluciones/servicios-urbanos',
+  '/sobre-nosotros',
+  '/sobre-nosotros/equipo',
+  '/sobre-nosotros/historia',
+  '/politica-de-calidad',
+  '/noticias',
+  '/clientes',
+  '/trabaja-con-nosotros',
+  '/contacto',
+  '/aviso-legal',
+  '/politica-de-cookies',
+  '/politica-de-privacidad',
+  '/politica-de-privacidad-rrss',
+  '/politica-seguridad-informacion',
+]

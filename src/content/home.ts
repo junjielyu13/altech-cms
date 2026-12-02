@@ -5,6 +5,9 @@
  * presentation components.
  */
 
+import { newsArticles } from '@/content/news'
+import { formatNewsDate } from '@/lib/format'
+
 export type SolutionArea =
   | 'transport-logistics'
   | 'emergency-management'
@@ -104,33 +107,13 @@ export const band = {
   caption: 'Hace más de 15 años',
 }
 
-export const news: NewsCardContent[] = [
-  {
-    title: 'ALTECH implanta un sistema ITS para la gestión operativa de la grúa municipal en Málaga',
-    date: '28 ENERO 2023',
-    image: '/figma/news-thumb.png',
-    href: '/noticias/its-grua-municipal-malaga',
-  },
-  {
-    title: 'ALTECH recibe un reconocimiento en el encuentro de Future: Fast Forward',
-    date: '28 ENERO 2023',
-    image: '/figma/news-thumb.png',
-    href: '/noticias/reconocimiento-future-fast-forward',
-  },
-  {
-    title:
-      'Llega la nueva plataforma DUM para transformar la movilidad y la logística de los municipios catalanes',
-    date: '28 ENERO 2023',
-    image: '/figma/news-thumb.png',
-    href: '/noticias/plataforma-dum-municipios-catalanes',
-  },
-  {
-    title: 'ALTECH implementa con éxito un Sistema de Gestión de Seguridad de la Información (SGSI)',
-    date: '28 ENERO 2023',
-    image: '/figma/news-thumb.png',
-    href: '/noticias/sgsi',
-  },
-]
+/** Latest four migrated articles (see `news.ts`), used when the CMS is unavailable. */
+export const news: NewsCardContent[] = newsArticles.slice(0, 4).map((a) => ({
+  title: a.title,
+  date: formatNewsDate(a.date, 'es') || '',
+  image: a.image,
+  href: `/noticias/${a.slug}`,
+}))
 
 export const contactCta = {
   title: 'Contacta con nosotros',

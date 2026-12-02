@@ -509,9 +509,9 @@ const run = async () => {
   if (existing.totalDocs === 0) {
     await payload.create({
       collection: 'users',
-      data: { email: 'admin@altech.es', password: 'Altech2026!' },
+      data: { email: process.env.SEED_ADMIN_EMAIL!, password: process.env.SEED_ADMIN_PASSWORD! },
     })
-    console.log('✅ 管理员已建: admin@altech.es / Altech2026!')
+    console.log('✅ 管理员已建（账号密码来自 .env 的 SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD）')
   }
 
   const sol = await payload.create({
@@ -575,7 +575,7 @@ curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000/admin
 curl -s "http://localhost:3000/api/solutions?locale=es" | head -c 400
 curl -s "http://localhost:3000/api/solutions?locale=en" | head -c 400
 ~~~
-浏览器打开 `http://localhost:3000/admin`，用 `admin@altech.es / Altech2026!` 登录，确认能切 es/en/ca、能改内容、SEO 字段出现在 solutions/news。
+浏览器打开 `http://localhost:3000/admin`，用你在 `.env` 里设置的 `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` 登录（首次登录后请修改密码），确认能切 es/en/ca、能改内容、SEO 字段出现在 solutions/news。
 
 ---
 

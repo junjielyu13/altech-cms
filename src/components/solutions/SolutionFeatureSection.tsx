@@ -40,20 +40,32 @@ export function SolutionFeatureSection({ section, locale }: { section: SectionCo
               {section.body}
             </p>
 
-            <ul className="mt-8 flex flex-col gap-3.5">
-              {section.features.map((f) => (
-                <FeatureItem key={f}>{f}</FeatureItem>
-              ))}
-            </ul>
+            {section.paragraphs?.map((p) => (
+              <p key={p} className="mt-5 max-w-[560px] text-[clamp(16px,1.2vw,19px)] leading-relaxed text-body">
+                {p}
+              </p>
+            ))}
 
-            <p className="mt-10 text-[13px] font-bold uppercase tracking-[0.18em] text-brand">
-              {ventajas}
-            </p>
-            <ul className="mt-5 flex flex-col gap-3">
-              {section.advantages.map((a) => (
-                <FeatureItem key={a}>{a}</FeatureItem>
-              ))}
-            </ul>
+            {section.features.length > 0 && (
+              <ul className="mt-8 flex flex-col gap-3.5">
+                {section.features.map((f) => (
+                  <FeatureItem key={f}>{f}</FeatureItem>
+                ))}
+              </ul>
+            )}
+
+            {section.advantages.length > 0 && (
+              <>
+                <p className="mt-10 text-[13px] font-bold uppercase tracking-[0.18em] text-brand">
+                  {ventajas}
+                </p>
+                <ul className="mt-5 flex flex-col gap-3">
+                  {section.advantages.map((a) => (
+                    <FeatureItem key={a}>{a}</FeatureItem>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         </div>
       </Container>

@@ -23,7 +23,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const detail = await getSolutionDetail(slug, locale)
   if (!detail) return {}
   return {
-    title: `${detail.title} | Altech`,
+    // Short area name as the <title>; the layout template appends "— Altech".
+    title: detail.eyebrow || detail.title,
     description: detail.subtitle,
     alternates: {
       canonical: `${siteUrl}${path(locale, slug)}`,
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       },
     },
     openGraph: {
-      title: `${detail.title} | Altech`,
+      title: `${detail.eyebrow || detail.title} — Altech`,
       description: detail.subtitle,
       url: `${siteUrl}${path(locale, slug)}`,
       type: 'website',

@@ -75,8 +75,8 @@ export const footerColumns = {
 }
 
 export const social = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com', icon: '/figma/social-linkedin.svg' },
-  { label: 'YouTube', href: 'https://www.youtube.com', icon: '/figma/social-youtube.svg' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/altech-sl/', icon: '/figma/social-linkedin.svg' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@altech_sl', icon: '/figma/social-youtube.svg' },
 ]
 
 export const legalLinks = [

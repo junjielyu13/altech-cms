@@ -13,11 +13,14 @@ const run = async () => {
   // 1. Admin user --------------------------------------------------------------
   const users = await payload.find({ collection: 'users', limit: 1 })
   if (users.totalDocs === 0) {
-    await payload.create({
-      collection: 'users',
-      data: { email: 'admin@altech.es', password: 'Altech2026!' },
-    })
-    console.log('✅ Admin: admin@altech.es / Altech2026!')
+    // Credentials come from the environment — never hard-code them (public repo).
+    const email = process.env.SEED_ADMIN_EMAIL
+    const password = process.env.SEED_ADMIN_PASSWORD
+    if (!email || !password) {
+      throw new Error('Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD in .env to create the first admin user.')
+    }
+    await payload.create({ collection: 'users', data: { email, password } })
+    console.log(`✅ Admin created: ${email} (change the password after first login)`)
   }
 
   // 2. Reset content collections (idempotent re-seed) --------------------------
